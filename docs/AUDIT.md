@@ -22,7 +22,7 @@ Audited version: 1.0.0. A full copy of that state is in `../TraceMe_backup_origi
 | 8 | Popup "Clear Current" had no confirmation | UX / data loss | Added confirmation. |
 | 9 | Map had no zoom, pan or search | Missing feature | Added. |
 | 10 | No loading or error states in the dashboard | UX | Added. |
-| 11 | Old "eye" logo, not the official brand | Branding | See "Logo" in README. Official file still required. |
+| 11 | Old "eye" logo, not the official brand | Branding | Replaced with the official TraceMe logo (`brand/traceme-logo.png`); icons generated from it. |
 | 12 | Bundled test page makes real requests to third-party hosts when opened | Disclosure | Kept (it is how users can see a scan work). Disclosed in the privacy policy, About and README. |
 
 ## Not found

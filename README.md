@@ -12,8 +12,6 @@ A privacy-awareness Chrome extension that shows which domains a website connects
 
 </div>
 
-> **Logo note:** the logo shown here is an interim stand-in. The official artwork replaces it via `tools/build-icons.py` (see [Logo and icons](#logo-and-icons)).
-
 ## Overview
 TraceMe is a Chrome Manifest V3 extension. When you load a page, it lists the domains your browser contacted, labels each one with a transparent rule list, and draws the result as an interactive Data Flow Map. Everything runs on your device.
 
@@ -94,7 +92,7 @@ Full text: [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md) (draft).
 - Tested on macOS with Google Chrome only.
 
 ## Logo and icons
-Save the official logo as `brand/traceme-logo.png` and run `python3 tools/build-icons.py`. It writes `icons/icon16|32|48|128.png` (128 is 96px art plus 16px padding) and `icons/logo-256.png`. Without that file it falls back to `brand/logo-interim.png` and prints a warning.
+The official logo is `brand/traceme-logo.png`. `python3 tools/build-icons.py` removes its dark background and writes `icons/icon16|32|48|128.png` (128 is 96px art plus 16px padding), `icons/logo-256.png` and the store icon.
 
 ## Development
 ```

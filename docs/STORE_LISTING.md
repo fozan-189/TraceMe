@@ -64,15 +64,15 @@ Remote code: none. All scripts are packaged.
 ## Assets checklist
 | Asset | Spec | Status |
 |---|---|---|
-| Store icon | 128x128 PNG, 96px art + 16px padding | `store/icon-128-store.png` generated from the **interim** mark. Regenerate with the official logo. |
-| Screenshots | 1-5, 1280x800 (or 640x400) | `store/screenshots/*.png` (overview, map, about, settings, demo, popup-1280x800). Re-capture after the official logo is in. Demo shot is labelled SIMULATED. |
-| Small promo tile | 440x280 (recommended) | `store/promo-small-440x280.png` (interim logo) |
-| Marquee | 1400x560 (optional) | `store/promo-marquee-1400x560.png` (interim logo) |
+| Store icon | 128x128 PNG, 96px art + 16px padding | `store/icon-128-store.png` (official logo) |
+| Screenshots | 1-5, 1280x800 (or 640x400) | `store/screenshots/*.png` (overview, map, about, settings, demo, popup-1280x800). Demo shot is labelled SIMULATED. |
+| Small promo tile | 440x280 (recommended) | `store/promo-small-440x280.png` |
+| Marquee | 1400x560 (optional) | `store/promo-marquee-1400x560.png` |
 | Privacy policy URL | public URL | **Manual** |
 | Support/contact email | in dashboard | **Manual** |
 
 ## Submission checklist
-- [ ] Save official logo as `brand/traceme-logo.png`, run `python3 tools/build-icons.py`
+- [x] Official logo in `brand/traceme-logo.png`, icons built with `python3 tools/build-icons.py`
 - [ ] `SHOTS=store/screenshots node tools/e2e.mjs` then `python3 tools/build-store-assets.py`
 - [ ] Review screenshots for personal data (the test uses a local fictional host)
 - [ ] `node tools/e2e.mjs` passes
