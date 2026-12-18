@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraceMe</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="top">
+      <div class="brand">
+        <img src="icons/logo-256.png" alt="TraceMe logo">
+        <div>
+          <div class="name">Trace<b>Me</b></div>
+          <div class="tag">Your Data. Your Trail.</div>
+        </div>
+      </div>
+      <span id="status" class="pill off" role="status"><span class="dot"></span><span id="statusText">Loading</span></span>
+    </header>
+
+    <section class="site glass">
+      <div class="label">Current website</div>
+      <div id="site" class="site-name mono">...</div>
+    </section>
+
+    <section id="consentCard" class="notice glass hidden" role="region" aria-labelledby="consentT">
+      <div id="consentT" class="notice-title" style="color:var(--cyan)">Before TraceMe starts</div>
+      <p class="muted">TraceMe records, on this device only, the host name of each website you load and the domains that page connects to, with the resource type, method and status of each request. This is web browsing activity. It is never sent anywhere, and it never includes full URLs, page content, cookies, passwords or form data. You can pause scanning or delete everything at any time.</p>
+      <button id="consentBtn" class="btn primary">Agree and start scanning</button>
+    </section>
+
+    <section id="unsupported" class="notice glass hidden">
+      <div id="unsupportedTitle" class="notice-title"></div>
+      <p id="unsupportedText" class="muted"></p>
+    </section>
+
+    <section id="stats" class="stats" aria-label="Scan statistics">
+      <div class="stat glass big"><div id="sTotal" class="num">0</div><div class="lbl">Requests observed</div></div>
+      <div class="stat glass big"><div id="sUnique" class="num">0</div><div class="lbl">Unique domains</div></div>
+      <div class="stat glass big trk"><div id="sTrack" class="num">0</div><div class="lbl">Known tracker matches</div></div>
+      <div class="stat glass half"><div id="sFirst" class="num">0</div><div class="lbl">First-party domains</div></div>
+      <div class="stat glass half"><div id="sThird" class="num">0</div><div class="lbl">Third-party domains</div></div>
+    </section>
+
+    <section id="overview" class="overview glass">
+      <div class="ov-head">
+        <span class="label">Domain categories</span>
+        <span id="ovNote" class="muted tiny"></span>
+      </div>
+      <div id="bar" class="bar" role="img" aria-label="Category distribution"></div>
+      <div id="legend" class="legend"></div>
+      <div id="emptyMsg" class="empty-msg hidden"></div>
+      <button id="reloadBtn" class="btn sm hidden"></button>
+    </section>
+
+    <section id="explain" class="explain glass hidden">
+      <h3>How scanning works</h3>
+      <ul>
+        <li>TraceMe watches request <b>metadata</b> (domain, resource type, method, status) for pages you open. It never blocks or changes requests.</li>
+        <li>A domain different from the site you opened is "third-party". That is common (fonts, video, analytics) and does not prove your data was shared.</li>
+        <li>It cannot see encrypted content, passwords, messages or what data was actually sent.</li>
+        <li>Everything stays on this device. Nothing is uploaded.</li>
+      </ul>
+    </section>
+
+    <section id="confirm" class="confirm glass hidden" role="alertdialog" aria-labelledby="confirmT">
+      <div id="confirmT" class="notice-title">Clear the current scan?</div>
+      <p class="muted">This deletes the stored data for this tab's scan. A new scan starts with the next request.</p>
+      <div class="row">
+        <button id="confirmNo" class="btn sm">Cancel</button>
+        <button id="confirmYes" class="btn sm danger">Clear scan</button>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="openDash" class="btn primary"></button>
+      <div class="row">
+        <button id="pauseBtn" class="btn"></button>
+        <button id="clearBtn" class="btn"></button>
+      </div>
+      <button id="explainBtn" class="btn ghost" aria-expanded="false"></button>
+    </section>
+
+    <footer class="pfoot">Developed by Muhammad Fozan</footer>
+  </main>
+  <script src="tracker-list.js"></script>
+  <script src="common.js"></script>
+  <script src="analysis.js"></script>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

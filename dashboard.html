@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraceMe Dashboard</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <img src="icons/logo-256.png" alt="TraceMe logo">
+        <div>
+          <div class="name">Trace<b>Me</b></div>
+          <div class="tag">Your Data. Your Trail.</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav" aria-label="Dashboard sections"></nav>
+      <div class="mode" role="group" aria-label="Data mode">
+        <div class="label">Data source</div>
+        <div class="seg">
+          <button data-act="mode" data-mode="live" id="modeLive">Live scan</button>
+          <button data-act="mode" data-mode="demo" id="modeDemo">Demo</button>
+        </div>
+      </div>
+      <div class="side-foot">
+        <span class="lockline"></span>
+        <p>Local only. No uploads. No accounts.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div id="banner" class="sim-banner hidden" role="status">
+        <div class="sim-title"><b>SIMULATED DATA - NOT A LIVE SCAN</b></div>
+        <div class="sim-text">Demo Mode shows a fictional website (campus-coffee.example). Nothing here was observed in your browser, and none of it is saved.</div>
+        <div class="sim-actions">
+          <button class="btn sm" data-act="replay" id="replayBtn"></button>
+          <button class="btn sm" data-act="mode" data-mode="live">Exit demo</button>
+        </div>
+      </div>
+
+      <div id="consentBanner" class="consent hidden" role="region" aria-labelledby="cbT">
+        <div id="cbT" class="cb-title">Before TraceMe starts scanning</div>
+        <p>TraceMe records, on this device only, the host name of each website you load and the domains that page connects to, with the resource type, method and status of each request. This is web browsing activity. It is never sent anywhere, and it never includes full URLs, page content, cookies, passwords or form data. You can pause scanning or delete everything at any time.</p>
+        <button class="btn primary" data-act="consent">Agree and start scanning</button>
+      </div>
+      <header class="topbar">
+        <div class="topbar-left">
+          <label class="label" for="scanSelect">Scan</label>
+          <select id="scanSelect" aria-label="Select scan"></select>
+          <span id="statusPill" class="pill off"><span class="dot"></span><span id="statusText">-</span></span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn sm" id="clearCurBtn" data-act="clearCurrent"></button>
+          <button class="btn sm" id="pauseBtn" data-act="pause"></button>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1"></main>
+      <footer class="foot">
+        <span id="footVer">TraceMe</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Your Data. Your Trail.</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="by">Developed by Muhammad Fozan</span>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="confirmDlg" class="dlg small" aria-labelledby="cTitle">
+    <form method="dialog" class="cform">
+      <h2 id="cTitle">Confirm</h2>
+      <p id="cText" class="muted"></p>
+      <div class="dlg-actions">
+        <button class="btn" value="cancel" id="cCancel">Cancel</button>
+        <button class="btn danger" value="ok" id="cOk">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="reportDlg" class="dlg">
+    <div class="dlg-head">
+      <h2 id="reportTitle">Privacy report</h2>
+      <button class="btn sm" data-act="closeDlg" aria-label="Close report" id="closeDlgBtn"></button>
+    </div>
+    <div id="reportMeta" class="dlg-meta"></div>
+    <pre id="reportBody" class="report"></pre>
+    <div class="dlg-actions">
+      <button class="btn" data-act="copyReport" id="copyBtn"></button>
+      <button class="btn primary" data-act="downloadReport" id="downloadBtn"></button>
+    </div>
+  </dialog>
+
+  <script src="tracker-list.js"></script>
+  <script src="common.js"></script>
+  <script src="analysis.js"></script>
+  <script src="storage.js"></script>
+  <script src="demo-data.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

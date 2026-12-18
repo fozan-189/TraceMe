@@ -1,0 +1,32 @@
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Dependencies and build output
+node_modules/
+dist/
+*.zip
+
+# Logs and temp files
+*.log
+npm-debug.log*
+tmp/
+*.tmp
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.key
+*.crx
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Private test data or raw screenshots (curated store assets live in store/)
+private/
+local-data/
+screenshots-raw/

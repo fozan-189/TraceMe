@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "TraceMe",
+  "version": "1.1.0",
+  "description": "Your Data. Your Trail. See which domains a website connects to. Local-only, no uploads, no accounts.",
+  "minimum_chrome_version": "102",
+  "permissions": ["webRequest", "storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "TraceMe",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "dashboard.html#settings",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

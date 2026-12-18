@@ -1,0 +1,27 @@
+:root { --ink: #2b1d14; --cream: #fbf4ea; --brown: #6f4a2f; --accent: #c8793a; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--cream); line-height: 1.55; }
+.ribbon { background: #1e1b4b; color: #e0e7ff; text-align: center; font: 600 12.5px system-ui, sans-serif; padding: 8px 12px; letter-spacing: .3px; }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 6vw, 72px); border-bottom: 1px solid #e8d9c4; }
+.logo { font-size: 22px; font-weight: 700; color: var(--brown); }
+.nav a { margin-left: 22px; color: var(--brown); text-decoration: none; font: 500 14px system-ui, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 0 20px 60px; }
+.hero { padding: 56px 0 28px; }
+.hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; margin: 0 0 14px; color: var(--brown); }
+.hero p { max-width: 60ch; font-size: 18px; }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+button { font: 600 14px system-ui, sans-serif; border-radius: 10px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--brown); background: #fff; color: var(--brown); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:hover { filter: brightness(.96); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0; }
+.cards article { background: #fff; border: 1px solid #ead9c1; border-radius: 14px; padding: 18px; }
+.cards h3 { margin: 0 0 4px; color: var(--brown); }
+.panel { background: #fff; border: 1px solid #ead9c1; border-radius: 14px; padding: 22px; margin: 18px 0; }
+.panel h2 { margin: 0 0 8px; color: var(--brown); }
+.muted { color: #8a7461; font-weight: 400; font-size: 14px; }
+.small { font: 13px system-ui, sans-serif; }
+code { background: #f4e8d6; padding: 1px 5px; border-radius: 5px; font-size: 13px; }
+.groups { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.log { list-style: none; margin: 0; padding: 0; font: 13px ui-monospace, Menlo, monospace; display: flex; flex-direction: column; gap: 4px; max-height: 340px; overflow: auto; }
+.log li { display: flex; gap: 10px; padding: 6px 8px; background: #faf3e7; border-radius: 6px; }
+.log .ok { color: #166534; } .log .fail { color: #9a3412; } .log .wait { color: #6b7280; }

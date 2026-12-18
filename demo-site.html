@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Coffee Co. (TraceMe test page)</title>
+  <link rel="stylesheet" href="demo-site.css">
+</head>
+<body>
+  <div class="ribbon">TraceMe controlled test page. This is a fictional shop made for demonstrating TraceMe.</div>
+  <header class="nav">
+    <div class="logo">☕ Campus Coffee Co.</div>
+    <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#visit">Visit</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Fresh coffee, five minutes from your lecture.</h1>
+      <p>A simple page that makes a known set of <b>real</b> connections to public services, so you can watch TraceMe discover them live.</p>
+      <div class="cta">
+        <button id="runAll" class="primary">Run all connections again</button>
+        <button id="reload" class="ghost">Reload page (starts a fresh scan)</button>
+      </div>
+    </section>
+
+    <section id="menu" class="cards">
+      <article><h3>Flat White</h3><p>Double shot, silky milk.</p></article>
+      <article><h3>Cold Brew</h3><p>Steeped for 18 hours.</p></article>
+      <article><h3>Almond Croissant</h3><p>Baked at dawn.</p></article>
+    </section>
+
+    <section class="panel" id="about">
+      <h2>What this page does</h2>
+      <ul>
+        <li>On load, it requests <b>public files</b> from well-known analytics, advertising, tracker, social, CDN and unrelated domains using plain <code>fetch()</code> GET requests.</li>
+        <li>It does <b>not</b> run any of those scripts, send cookies (<code>credentials: omit</code>), send a referrer, or include any personal data.</li>
+        <li>One request goes to a host that does not exist, so you can see a failed connection too.</li>
+        <li>These are <b>real</b> browser requests that TraceMe observes. The page itself has no trackers.</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="visit">
+      <h2>Connection log <span id="summary" class="muted"></span></h2>
+      <p class="muted small">This log comes from this page's own code (not from TraceMe). Open the TraceMe popup or dashboard to see what the extension observed.</p>
+      <div class="groups">
+        <button data-group="analytics">Analytics</button>
+        <button data-group="advertising">Advertising</button>
+        <button data-group="trackers">Trackers</button>
+        <button data-group="social">Social</button>
+        <button data-group="cdn">CDN</button>
+        <button data-group="unknown">Unknown + failing</button>
+      </div>
+      <ul id="log" class="log"></ul>
+    </section>
+  </main>
+
+  <script src="demo-site.js"></script>
+</body>
+</html>
